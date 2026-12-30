@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Curso de GDScript</title>
+<meta name="description" content="Curso interactivo en español para aprender GDScript, el lenguaje de Godot, de básico a avanzado: 40 lecciones con ejemplos que se ejecutan en la página y retos que se corrigen solos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/curso.css">
+</head>
+<body>
+<header id="barra">
+  <a id="marca" href="#inicio"><canvas id="logo" width="72" height="80" aria-hidden="true"></canvas><span>Curso de GDScript</span></a>
+  <nav aria-label="Secciones">
+    <a href="#inicio" data-v="inicio">Mapa</a>
+    <a href="#laboratorio" data-v="laboratorio">Laboratorio</a>
+    <a href="#chuleta" data-v="chuleta">Chuleta</a>
+  </nav>
+</header>
+
+<main id="v-inicio">
+  <section id="portada">
+    <div>
+      <h1>Aprende GDScript escribiendo código</h1>
+      <p>Cuarenta lecciones para pasar de tu primer <code>print</code> a un juego completo. Cada ejemplo se edita y se ejecuta aquí mismo.</p>
+      <a class="boton" id="seguir" href="#l-hola">Empezar por la primera lección</a>
+    </div>
+    <div id="avance" aria-live="polite"></div>
+  </section>
+  <section class="zona z1" data-n="1"><div class="fondo" aria-hidden="true"></div><div class="rotulo"><h2>Básico</h2><p>Variables, decisiones, bucles, funciones y listas. No necesitas saber programar.</p></div><div class="ruta"></div></section>
+  <section class="zona z2" data-n="2"><div class="fondo" aria-hidden="true"></div><div class="rotulo"><h2>Intermedio</h2><p>Nodos, movimiento, clases y señales. Aquí las cosas empiezan a moverse.</p></div><div class="ruta"></div></section>
+  <section class="zona z3" data-n="3"><div class="fondo" aria-hidden="true"></div><div class="rotulo"><h2>Avanzado</h2><p>Corrutinas, recursos, arquitectura, algoritmos y un arcade completo.</p></div><div class="ruta"></div></section>
+  <footer id="pie">
+    <p>El curso usa la sintaxis de Godot 4.7. La página ejecuta el lenguaje y una versión reducida de los nodos 2D; los bloques marcados «Para el editor de Godot» necesitan el programa.</p>
+    <p><a href="https://godotengine.org/download/">Descargar Godot</a> <a href="https://docs.godotengine.org/es/4.x/">Documentación oficial</a></p>
+    <p id="guardado">Tu avance se guarda en este navegador.</p>
+  </footer>
+</main>
+
+<main id="v-leccion" hidden>
+  <aside id="indice" aria-label="Lecciones del nivel"></aside>
+  <article id="leccion"></article>
+</main>
+
+<main id="v-laboratorio" hidden>
+  <div class="ancho">
+    <h1>Laboratorio</h1>
+    <p class="intro">Un espacio libre para probar ideas. Tu código queda guardado.</p>
+    <div class="fila"><label for="plantilla">Empezar desde</label><select id="plantilla"></select><button id="usar" class="sec" type="button">Cargar plantilla</button></div>
+    <p id="aviso-lab" class="nota" hidden></p>
+    <div id="lab"></div>
+  </div>
+</main>
+
+<main id="v-chuleta" hidden>
+  <div class="ancho">
+    <h1>Chuleta de GDScript</h1>
+    <div class="fila"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="lista, señal, mover…" autocomplete="off"></div>
+    <div id="fichas"></div>
+  </div>
+</main>
+
+<script src="js/interp-1-sintaxis.js"></script>
+<script src="js/interp-2-valores.js"></script>
+<script src="js/interp-3-motor.js"></script>
+<script src="js/interp-4-ejecucion.js"></script>
+<script src="js/lecciones-1-basico.js"></script>
+<script src="js/lecciones-2-intermedio.js"></script>
+<script src="js/lecciones-3-avanzado.js"></script>
+<script src="js/corrector.js"></script>
+<script src="js/chuleta.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
