@@ -17,7 +17,7 @@
   let vivo = null;
   root.PARAR = () => { if (vivo) vivo.parar(); };
 
-  // o = {codigo, escena, res, texto(src): aviso al escribir, comprobar(src), original, falla, etiqueta}
+  // o = {codigo, escena, res, texto(src): aviso al escribir, comprobar(src), alCorrer(src): tras ejecutar sin errores, original, falla, etiqueta}
   root.Editor = function (host, o) {
     const d = document.createElement('div'); d.className = 'ed'; const E = { src: o.codigo, el: d };
     d.innerHTML = `<div class="code"><div class="num" aria-hidden="true"></div><div class="caja"><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="${esc(o.etiqueta || 'Código de ejemplo')}. Tab agrega sangría; pulsa Escape y luego Tab para salir."></textarea></div></div>
@@ -59,7 +59,7 @@
       PARAR(); limpia(); const lineas = []; let sucio = false; sal.hidden = false;
       const vuelca = () => { if (!sucio) return; sucio = false; sal.innerHTML = lineas.slice(-400).join('\n'); sal.scrollTop = sal.scrollHeight; };
       rt = new GD.Runtime({ out: (t, k) => { lineas.push(k === 'err' ? `<span class="er">${esc(t)}</span>` : k === 'warn' ? `<span class="wa">${esc(t)}</span>` : k === 'rich' ? rico(t) : esc(t)); sucio = true; }, error: x => { vuelca(); E.error(x); }, res: o.res, fs: root.ARCHIVOS });
-      rt.fuente = E.src; vivo = E; rt.start(E.src, o.escena); if (o.escena) { es.hidden = false; if (o.escena.controles) { controles(); cv.focus({ preventScroll: true }); } es.scrollIntoView({ block: 'nearest' }); } vuelca(); cuadro();
+      rt.fuente = E.src; vivo = E; rt.start(E.src, o.escena); if (o.escena) { es.hidden = false; if (o.escena.controles) { controles(); cv.focus({ preventScroll: true }); } es.scrollIntoView({ block: 'nearest' }); } vuelca(); cuadro(); if (o.alCorrer && !rt.err) o.alCorrer(E.src, E);
       const fin = () => { vuelca(); cuadro(); if (!lineas.length && !rt.err) { sal.innerHTML = '<span class="no">' + (o.escena ? 'Mira el escenario. No se imprimió nada.' : 'El código terminó sin mostrar nada en la consola.') + '</span>'; } E.parar(); if (o.escena && !rt.err && o.escena.controles) est.textContent = ''; };
       if (!rt.busy() && !(o.escena && o.escena.controles && !rt.err)) return fin(); ej.textContent = 'Detener'; est.textContent = 'En marcha'; if (o.escena) sal.hidden = !lineas.length; last = performance.now(); let ac = 0;
       const paso = t => {

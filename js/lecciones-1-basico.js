@@ -21,6 +21,17 @@ func _ready():
 - ~print(...)~ escribe un mensaje en la consola. Los textos van entre comillas.
 
 La línea del ~print~ empieza con un espacio más ancho: la **sangría**. Se hace con la tecla Tab y le indica a Godot qué líneas pertenecen a la función. Sin sangría, el script no funciona.`,
+      { tabla: ['Parte', 'Nombre', 'Para qué sirve'], filas: [
+        ['~extends~', 'palabra clave', 'Indica la clase sobre la que se construye el script'],
+        ['~func~', 'palabra clave', 'Empieza una función nueva'],
+        ['~_ready~', 'nombre', 'El nombre de la función. Este lo reconoce Godot'],
+        ['~( )~', 'paréntesis', 'Encierran los datos que recibe la función. Aquí, ninguno'],
+        ['~:~', 'dos puntos', 'Anuncian que debajo viene un bloque con sangría'],
+        ['~" "~', 'comillas', 'Encierran un texto. Sin ellas, Godot cree que es un nombre'],
+      ] },
+      R`Una **palabra clave** pertenece al lenguaje y no puedes usarla para otra cosa. Un **nombre** lo elige alguien: tú, o quien creó Godot. El editor las pinta de colores distintos para que las reconozcas.
+
+El código se ejecuta **de arriba abajo, una línea a la vez**. Una línea no empieza hasta que termina la anterior.`,
       { c: R`extends Node
 
 # Esto es un comentario: Godot lo ignora.
@@ -31,6 +42,11 @@ func _ready():
       R`Lo que va después de ~#~ es un comentario. Sirve para dejarte notas a ti mismo.
 
 Todos los ejemplos del curso se pueden editar. Cambia el texto, ejecuta de nuevo y rompe cosas a propósito: el mensaje de error te dirá la línea y el motivo.`,
+      { ojo: R`Los tres tropiezos más comunes del primer día:
+
+- **Mayúsculas:** ~Print~ y ~print~ son cosas distintas. GDScript distingue mayúsculas de minúsculas.
+- **Dos puntos olvidados** al final de ~func _ready()~.
+- **Sangría con espacios en unas líneas y con Tab en otras.** Usa siempre Tab.` },
     ],
     quiz: [
       { q: '¿Cuándo ejecuta Godot la función _ready()?', o: ['Una vez, cuando el nodo entra en el juego', 'En cada fotograma, unas 60 veces por segundo', 'Solo cuando otra función la llama por su nombre'], a: 0, e: 'Godot llama a _ready() una sola vez, cuando el nodo y sus hijos ya están listos.' },
@@ -70,6 +86,12 @@ func _ready():
 	vida = 80        # cambia el valor
 	vida = vida - 5  # usa el valor actual para calcular el nuevo
 	print(vida)` },
+      { tabla: ['Parte de var vida = 100', 'Qué es'], filas: [
+        ['~var~', 'Orden de crear una variable nueva. Se escribe **solo la primera vez**'],
+        ['~vida~', 'El nombre que eliges. Úsalo después para leer o cambiar el dato'],
+        ['~=~', 'Signo de asignación: «guarda aquí»'],
+        ['~100~', 'El valor inicial'],
+      ] },
       R`El signo ~=~ no significa «es igual a», sino «guarda esto aquí». Primero se calcula lo de la derecha y luego se guarda a la izquierda.
 
 Restar o sumar sobre la misma variable es tan común que existe una forma corta: ~+=~, ~-=~, ~*=~ y ~/=~.`,
@@ -89,6 +111,31 @@ func _ready():
 - ~monedas~ está fuera de la función. Así es una variable **del script**: todas las funciones pueden usarla, y conserva su valor. Una variable creada dentro de una función desaparece cuando la función termina.
 
 Los nombres no llevan espacios ni empiezan por un número. En Godot se usa ~minusculas_con_guion_bajo~, por ejemplo ~vida_maxima~.`,
+      R`**Declarar** es crear la variable; **asignar** es darle un valor. Se declara una vez y se asigna muchas. Si repites ~var~ con el mismo nombre dentro de la función, Godot te avisa de que ya existe.
+
+El lugar donde vive una variable se llama **ámbito** (en inglés, *scope*). Mira la diferencia: ~contador~ es del script y recuerda su valor; ~temporal~ es de la función y nace de nuevo en cada llamada.`,
+      { c: R`extends Node
+
+var contador = 0
+
+func pulsar():
+	var temporal = 0
+	contador += 1
+	temporal += 1
+	print("contador: ", contador, "   temporal: ", temporal)
+
+func _ready():
+	pulsar()
+	pulsar()
+	pulsar()` },
+      { tabla: ['Nombre', '¿Sirve?', 'Por qué'], filas: [
+        ['~vida_maxima~', 'Sí', 'Claro y con el estilo de Godot'],
+        ['~nivel2~', 'Sí', 'Puede llevar números, pero no al principio'],
+        ['~2nivel~', 'No', 'Empieza por un número'],
+        ['~vida maxima~', 'No', 'Tiene un espacio: Godot lee dos palabras'],
+        ['~func~', 'No', 'Es una palabra clave'],
+        ['~x~', 'Sí, pero…', 'No dice nada. Dentro de un mes no sabrás qué guardaba'],
+      ] },
     ],
     quiz: [
       { q: 'Si puntos vale 10, ¿cuánto vale después de puntos += 5?', o: ['5', '15', '105'], a: 1, e: 'puntos += 5 es lo mismo que puntos = puntos + 5.' },
@@ -130,6 +177,13 @@ func _ready():
 - ~float~: números con decimales, como ~2.5~ o ~4.0~.
 - ~String~: textos, entre comillas.
 - ~bool~: verdadero o falso, ~true~ o ~false~.`,
+      { tabla: ['Tipo', 'Guarda', 'Úsalo para', 'Valor inicial'], filas: [
+        ['~int~', 'Enteros', 'Vidas, monedas, nivel, cantidades', '~0~'],
+        ['~float~', 'Decimales', 'Velocidad, tiempo, distancia', '~0.0~'],
+        ['~String~', 'Textos', 'Nombres, mensajes', '~""~'],
+        ['~bool~', 'Sí o no', 'Está vivo, tiene llave, juego en pausa', '~false~'],
+      ] },
+      R`El punto decimal lo cambia todo: ~5~ es un ~int~ y ~5.0~ es un ~float~, aunque valgan lo mismo. Y ~"5"~, con comillas, es un texto: no se puede sumar con números.`,
       { c: R`extends Node
 
 func _ready():
@@ -155,6 +209,14 @@ func _ready():
 	print(int("42") + 1)
 	print(int(3.99))
 	print(float(5))` },
+      { tabla: ['Escribes', 'Obtienes', 'Detalle'], filas: [
+        ['~int("42")~', '~42~', 'Lee el número que hay en el texto'],
+        ['~int("hola")~', '~0~', 'No hay número, así que da cero, sin avisar'],
+        ['~int(-3.9)~', '~-3~', 'Quita los decimales, no redondea'],
+        ['~roundi(3.5)~', '~4~', 'Redondea y entrega un entero'],
+        ['~float("2.5")~', '~2.5~', 'El decimal se escribe con punto, no con coma'],
+        ['~str(true)~', '~"true"~', 'Cualquier valor se puede pasar a texto'],
+      ] },
       R`Puedes **declarar el tipo** al crear la variable. Godot lo vigila por ti y te avisa si guardas algo que no corresponde. Es la forma recomendada y la que usaremos desde ahora.`,
       { c: R`extends Node
 
@@ -164,6 +226,16 @@ func _ready():
 	var velocidad := 220.5   # := deduce el tipo: aquí, float
 	vida = 80
 	print(nombre, " ", vida, " ", velocidad)` },
+      { tabla: ['Forma', 'Cómo se lee', '¿Puede cambiar de tipo?'], filas: [
+        ['~var vida = 100~', 'Crea vida con el valor 100', 'Sí, acepta cualquier cosa'],
+        ['~var vida: int = 100~', 'Crea vida, de tipo int, con el valor 100', 'No'],
+        ['~var vida := 100~', 'Crea vida con el valor 100 y deduce su tipo', 'No'],
+        ['~var vida: int~', 'Crea vida, de tipo int, con su valor inicial', 'No'],
+      ] },
+      R`Los dos puntos se leen «**es de tipo**». En ~:=~ el tipo que iría entre ~:~ y ~=~ se omite, y Godot lo completa mirando el valor.
+
+Existe además un valor especial, ~null~, que significa «**nada todavía**». Es lo que contiene una variable sin tipo a la que no le diste valor.`,
+      { ojo: R`Con ~:=~ fíjate en el punto decimal. ~var velocidad := 200~ queda como ~int~ para siempre, y al guardar ~150.75~ perderá los decimales. Si va a tener decimales, escribe ~200.0~.` },
     ],
     quiz: [
       { q: '¿Qué muestra print(int(7.8))?', o: ['8', '7', '7.8'], a: 1, e: 'int() elimina los decimales sin redondear. Para redondear usa roundi().' },
@@ -192,50 +264,201 @@ func _ready():
     },
   },
   {
-    id: 'operadores', nivel: 1, t: 'Operadores', min: 12, meta: 'Calcular, comparar y combinar condiciones.',
+    id: 'calculos', nivel: 1, t: 'Operadores de cálculo', min: 16, meta: 'Sumar, dividir, sacar el resto y actualizar variables, sabiendo qué se calcula primero.',
     cuerpo: [
-      R`Los operadores de cálculo son ~+~, ~-~, ~*~, ~/~, ~%~ (resto de una división) y ~**~ (potencia). Hay un detalle que confunde a todo el mundo al empezar: **dividir dos enteros da un entero**.`,
+      R`Un **operador** es un signo que toma uno o dos valores y produce otro. En ~5 + 3~, el operador es ~+~, los valores ~5~ y ~3~ se llaman **operandos**, y el resultado es ~8~.
+
+Estos son los de cálculo:`,
+      { tabla: ['Signo', 'Se llama', 'Ejemplo', 'Resultado'], filas: [
+        ['~+~', 'suma', '~7 + 2~', '~9~'], ['~-~', 'resta', '~7 - 2~', '~5~'], ['~*~', 'multiplicación', '~7 * 2~', '~14~'], ['~/~', 'división', '~7 / 2~', '~3~'], ['~%~', 'resto o módulo', '~7 % 2~', '~1~'], ['~**~', 'potencia', '~7 ** 2~', '~49~'],
+      ] },
+      R`Se multiplica con asterisco, no con ~x~: la ~x~ sería el nombre de una variable. Los espacios alrededor del signo no cambian nada, pero hacen el código más fácil de leer.
+
+**¿Por qué 7 / 2 da 3?** Porque **entero entre entero da entero**: Godot descarta los decimales, sin redondear. Basta con que **uno** de los dos tenga punto decimal para obtener la división completa.`,
       { c: R`extends Node
 
 func _ready():
-	print(7 / 2)      # 3: ambos son enteros, se pierde el decimal
-	print(7 / 2.0)    # 3.5: basta con que uno sea float
-	print(7 % 2)      # 1: lo que sobra al repartir 7 entre 2
-	print(2 ** 5)     # 32
-	print(2 + 3 * 4)  # 14: primero la multiplicación
-	print((2 + 3) * 4)` },
-      R`El resto ~%~ parece raro, pero se usa muchísimo: un número es par si ~n % 2~ da ~0~, y sirve para hacer algo «cada 5 turnos».
+	print(7 / 2)       # 3
+	print(7 / 2.0)     # 3.5
 
-Las **comparaciones** dan siempre ~true~ o ~false~: ~==~ (igual), ~!=~ (distinto), ~<~, ~>~, ~<=~ y ~>=~. Fíjate en que comparar lleva dos signos ~==~.`,
+	var puntos := 7
+	var partidas := 2
+	print(puntos / partidas)          # 3: las dos variables son int
+	print(float(puntos) / partidas)   # 3.5: convertimos una` },
+      { ojo: R`Este fallo no muestra ningún error, y por eso cuesta encontrarlo. ~vida / vida_maxima~ con ~30~ y ~100~ da ~0~, no ~0.3~, y tu barra de vida se queda vacía. Escribe ~float(vida) / vida_maxima~.` },
+      R`**El resto,** ~%~**, es lo que sobra al repartir.** Imagina 7 monedas entre 2 amigos: a cada uno le tocan 3 (eso es ~/~) y sobra 1 (eso es ~%~). Los dos operadores trabajan en pareja.
+
+Se usa mucho más de lo que parece:`,
+      { tabla: ['Quieres saber…', 'Escribes'], filas: [
+        ['si un número es par', '~n % 2~ da ~0~'], ['si toca hacer algo cada 5 turnos', '~turno % 5~ da ~0~'], ['los segundos que sobran de los minutos', '~segundos % 60~'], ['la última cifra de un número', '~n % 10~'], ['volver al principio al pasar del final', '~(posicion + 1) % cantidad~'],
+      ] },
+      { c: R`extends Node
+
+func _ready():
+	for turno in 8:
+		print("turno ", turno, "   turno % 3 = ", turno % 3)` },
+      R`Mira la columna de la derecha: 0, 1, 2, 0, 1, 2… El resto **nunca llega** al número entre el que divides; vuelve a empezar. Es la forma natural de recorrer algo en círculo.
+
+El operador ~%~ solo acepta enteros. Para decimales existe ~fmod(7.5, 2.0)~. Y con números negativos el resto también sale negativo, ~-7 % 3~ da ~-1~; si lo quieres siempre positivo, usa ~posmod(-7, 3)~, que da ~2~.`,
+      R`**¿Qué se calcula primero?** Igual que en matemáticas, hay un orden. De mayor a menor prioridad:`,
+      { tabla: ['Orden', 'Operadores', 'Ejemplo'], filas: [
+        ['1', '~( )~ paréntesis', '~(2 + 3) * 4~ da 20'], ['2', '~**~ potencia', '~2 * 3 ** 2~ da 18'], ['3', '~-~ delante de una variable', '~-x ** 2~ es ~-(x ** 2)~'], ['4', '~*~ ~/~ ~%~', '~2 + 3 * 4~ da 14'], ['5', '~+~ ~-~', '~10 - 4 + 1~ da 7, de izquierda a derecha'],
+      ] },
+      { c: R`extends Node
+
+func _ready():
+	print(2 + 3 * 4)
+	print((2 + 3) * 4)
+	print(20 / 2 * 5)       # de izquierda a derecha: 10 * 5
+	print(20 / (2 * 5))     # el paréntesis manda` },
+      R`No hace falta memorizar la tabla: **ante la duda, pon paréntesis**. No cuestan nada y quien lea tu código te lo agradecerá.
+
+**Operadores de asignación.** El ~=~ guarda. Los demás calculan con el valor actual y guardan el resultado en la misma variable:`,
+      { tabla: ['Forma corta', 'Es lo mismo que', 'Si oro vale 10, queda en'], filas: [
+        ['~oro += 5~', '~oro = oro + 5~', '15'], ['~oro -= 5~', '~oro = oro - 5~', '5'], ['~oro *= 2~', '~oro = oro * 2~', '20'], ['~oro /= 4~', '~oro = oro / 4~', '2'], ['~oro %= 3~', '~oro = oro % 3~', '1'], ['~oro **= 2~', '~oro = oro ** 2~', '100'],
+      ] },
+      { ojo: R`Si vienes de otro lenguaje: en GDScript **no existen** ~oro++~ ni ~oro--~. Se escribe ~oro += 1~ y ~oro -= 1~.` },
+      R`**El** ~+~ **depende de los tipos.** Con números suma, con textos los une y con listas las junta. Pero no mezcla: un texto y un número juntos dan error, y hay que convertir con ~str()~.`,
+      { c: R`extends Node
+
+func _ready():
+	print(2 + 3)
+	print("2" + "3")
+	print("Nivel " + str(2 + 3))
+	print([1, 2] + [3])` },
+      R`**Funciones matemáticas listas para usar.** Se llaman por su nombre, con los valores entre paréntesis:`,
+      { tabla: ['Función', 'Hace', 'Ejemplo'], filas: [
+        ['~min(a, b)~ y ~max(a, b)~', 'el menor y el mayor', '~max(3, 8)~ da 8'], ['~clamp(x, a, b)~', 'mantiene x entre a y b', '~clamp(140, 0, 100)~ da 100'], ['~abs(x)~', 'quita el signo', '~abs(-12)~ da 12'], ['~roundi(x)~', 'al entero más cercano', '~roundi(2.6)~ da 3'], ['~floori(x)~ y ~ceili(x)~', 'al entero de abajo y al de arriba', '~ceili(2.1)~ da 3'], ['~sqrt(x)~', 'raíz cuadrada', '~sqrt(16)~ da 4.0'], ['~snapped(x, paso)~', 'ajusta a un múltiplo', '~snapped(3.14159, 0.01)~ da 3.14'],
+      ] },
+      { c: R`extends Node
+
+func _ready():
+	var vida := 90
+	vida += 50                    # poción: 140, demasiado
+	vida = clamp(vida, 0, 100)    # nunca menos de 0 ni más de 100
+	print(vida)
+	print(max(3, 8), " ", abs(-12), " ", snapped(3.14159, 0.01))` },
+    ],
+    quiz: [
+      { q: 'Tienes 17 flechas y llenas carcajes de 5. ¿Qué operación da las flechas sueltas?', o: ['17 / 5', '17 % 5', '17 - 5'], a: 1, e: '17 / 5 da 3, los carcajes llenos. 17 % 5 da 2, las que sobran.' },
+      { q: '¿Cuánto da 10 - 2 * 3?', o: ['24', '4', '6'], a: 1, e: 'Primero la multiplicación: 2 * 3 es 6, y 10 - 6 es 4.' },
+      { q: '¿Cómo se suma 1 a la variable nivel?', o: ['nivel++', 'nivel += 1', 'nivel =+ 1'], a: 1, e: 'En GDScript no existe ++. Y =+ guardaría un 1 positivo, borrando el valor anterior.' },
+    ],
+    reto: {
+      t: 'Reloj y botín', txt: R`Con las variables que ya están escritas, muestra estas tres líneas **calculando** los números:
+
+- ~3 min 20 s~: los ~200~ segundos convertidos en minutos y segundos.
+- ~34 monedas cada uno, sobra 1~: el reparto de ~137~ monedas entre ~4~ jugadores.
+- ~0.75~: la vida como fracción de la vida máxima, con decimales.`,
+      base: R`extends Node
+
+func _ready():
+	var segundos := 200
+	var oro := 137
+	var jugadores := 4
+	var vida := 60
+	var vida_maxima := 80
+
+`,
+      sol: R`extends Node
+
+func _ready():
+	var segundos := 200
+	var oro := 137
+	var jugadores := 4
+	var vida := 60
+	var vida_maxima := 80
+	print(segundos / 60, " min ", segundos % 60, " s")
+	print(oro / jugadores, " monedas cada uno, sobra ", oro % jugadores)
+	print(float(vida) / vida_maxima)`,
+      pistas: ['Los minutos son segundos / 60 y los que sobran, segundos % 60.', 'En print() separa los trozos con comas, y pon los espacios dentro de las comillas: " min ".', 'Para la fracción convierte uno de los dos: float(vida) / vida_maxima.'], pruebas: [{ src: /segundos\s*%\s*60/, m: 'Usa ~%~ para los segundos que sobran' }, { src: /oro\s*%\s*jugadores/, m: 'Usa ~%~ para las monedas que sobran' }, { salida: true }],
+    },
+  },
+  {
+    id: 'operadores', nivel: 1, t: 'Comparar y combinar condiciones', min: 16, meta: 'Hacer preguntas de sí o no y unirlas con and, or y not.',
+    cuerpo: [
+      R`Un juego toma decisiones todo el tiempo: ¿queda vida?, ¿alcanza el oro? Cada una empieza por una **comparación**, una pregunta cuya respuesta solo puede ser ~true~ (sí) o ~false~ (no).`,
+      { tabla: ['Signo', 'Se lee', 'Ejemplo', 'Resultado'], filas: [
+        ['~==~', 'es igual a', '~5 == 5~', '~true~'], ['~!=~', 'es distinto de', '~5 != 5~', '~false~'], ['~<~', 'es menor que', '~3 < 5~', '~true~'], ['~>~', 'es mayor que', '~3 > 5~', '~false~'], ['~<=~', 'es menor o igual que', '~5 <= 5~', '~true~'], ['~>=~', 'es mayor o igual que', '~3 >= 5~', '~false~'],
+      ] },
+      R`Los que tienen dos signos se escriben con **dos teclas seguidas y sin espacio**, y el ~=~ siempre va de segundo. Un truco para ~<~ y ~>~: la punta señala al número pequeño y la parte abierta mira al grande.`,
       { c: R`extends Node
 
 func _ready():
 	var vida := 30
 	print(vida == 30)
 	print(vida > 50)
-	print(vida != 0)` },
-      R`Para combinar condiciones usas palabras: ~and~ (se cumplen las dos), ~or~ (al menos una) y ~not~ (lo contrario).`,
+	print(vida != 0)
+
+	var alcanza := vida >= 30   # la respuesta se puede guardar
+	print(alcanza)` },
+      { ojo: R`**Un** ~=~ **guarda; dos** ~==~ **preguntan.** ~vida = 30~ cambia la vida. ~vida == 30~ solo mira si es 30 y no cambia nada. Confundirlos es el error más común de todos.` },
+      R`**El límite importa.** ~>~ y ~>=~ solo se diferencian en un caso: cuando los dos valores son iguales. Supón que una puerta pide nivel 5:`,
+      { tabla: ['nivel', 'nivel > 5', 'nivel >= 5'], filas: [
+        ['4', 'false', 'false'], ['**5**', '**false**: no entra', '**true**: entra'], ['6', 'true', 'true'],
+      ] },
+      R`Traduce la frase con cuidado: «**más de** 5» es ~> 5~; «**5 o más**», «**al menos** 5» y «**desde** 5» son ~>= 5~. «**Como máximo** 5» es ~<= 5~.
+
+También se comparan textos. Deben ser **idénticos**, con sus mayúsculas y tildes: ~"Orco" == "orco"~ da ~false~. Con ~<~ y ~>~ se ordenan alfabéticamente. Comparar tipos distintos, como ~5 == "5"~, es un error.
+
+**Combinar preguntas.** Con tres palabras unes varias condiciones en una:`,
+      { tabla: ['Palabra', 'Se lee', 'Da true cuando…'], filas: [
+        ['~and~', 'y', 'se cumplen **las dos**'], ['~or~', 'o', 'se cumple **al menos una**'], ['~not~', 'no', 'lo que sigue es falso: **invierte** la respuesta'],
+      ] },
+      { tabla: ['a', 'b', 'a and b', 'a or b', 'not a'], filas: [
+        ['true', 'true', '**true**', '**true**', 'false'], ['true', 'false', 'false', '**true**', 'false'], ['false', 'true', 'false', '**true**', '**true**'], ['false', 'false', 'false', 'false', '**true**'],
+      ] },
       { c: R`extends Node
 
 func _ready():
 	var tiene_llave := true
 	var nivel := 4
 
-	print(tiene_llave and nivel >= 5)
-	print(tiene_llave or nivel >= 5)
+	print(tiene_llave and nivel >= 5)   # le falta nivel
+	print(tiene_llave or nivel >= 5)    # con una basta
 	print(not tiene_llave)` },
-      R`Godot trae funciones matemáticas listas para usar. Las más comunes en juegos son ~min()~, ~max()~, ~abs()~, ~round()~ y sobre todo ~clamp(valor, minimo, maximo)~, que mantiene un número dentro de unos límites.`,
+      R`**Comprobar un rango** son dos preguntas unidas con ~and~. En matemáticas escribirías 20 ≤ vida < 50; en GDScript hay que **repetir la variable**: ~vida >= 20 and vida < 50~.
+
+Lo mismo pasa con ~or~. La frase «si la tecla es A o D» no es ~tecla == "a" or "d"~, porque ~"d"~ suelta es un texto con contenido y siempre cuenta como verdadera. Lo correcto es ~tecla == "a" or tecla == "d"~, o más corto, ~tecla in ["a", "d"]~.`,
       { c: R`extends Node
 
 func _ready():
-	var vida := 90
-	vida = clamp(vida + 50, 0, 100)
-	print(vida)
-	print(max(3, 8), " ", abs(-12), " ", snapped(3.14159, 0.01))` },
+	var vida := 35
+	print("Herido: ", vida >= 20 and vida < 50)
+
+	var tecla := "x"
+	print("Mal:  ", true if tecla == "a" or "d" else false)
+	print("Bien: ", tecla in ["a", "d"])` },
+      R`**Godot no trabaja de más.** Si en un ~and~ la primera parte es falsa, el resultado ya está decidido y **la segunda ni se revisa**. Con ~or~ pasa igual cuando la primera es verdadera. Esto sirve para protegerte: pon primero la comprobación de seguridad.`,
+      { c: R`extends Node
+
+func _ready():
+	var jugadores := 0
+	var oro := 100
+
+	# Sin la primera parte, 100 / 0 sería un error.
+	if jugadores > 0 and oro / jugadores > 10:
+		print("Buen reparto")
+	else:
+		print("No hay a quién repartir")` },
+      R`**El orden al combinar.** Primero se hacen los cálculos, después las comparaciones, luego ~not~, luego ~and~ y al final ~or~. Por eso ~vida > 10 + 5 and con_escudo~ no necesita paréntesis. Pero al mezclar ~and~ con ~or~ ponlos siempre:`,
+      { c: R`extends Node
+
+func _ready():
+	var es_jefe := true
+	var esta_dormido := true
+	var tiene_armadura := false
+
+	print(es_jefe or esta_dormido and tiene_armadura)
+	print((es_jefe or esta_dormido) and tiene_armadura)` },
+      { ojo: R`Dos decimales casi nunca son **exactamente** iguales. ~0.1 + 0.2 == 0.3~ da ~false~, porque el computador guarda los decimales con un error diminuto. Para compararlos usa ~is_equal_approx(a, b)~.` },
+      R`En código ajeno verás ~&&~, ~||~ y ~!~. Significan ~and~, ~or~ y ~not~; en GDScript se prefieren las palabras. No los confundas con ~&~ y ~|~ de un solo signo, que trabajan con los bits de un número y casi no se usan al principio.`,
     ],
     quiz: [
       { q: '¿Cuánto da 9 / 2 en GDScript?', o: ['4.5', '4', '5'], a: 1, e: 'Los dos números son enteros, así que el resultado también. Con 9 / 2.0 obtienes 4.5.' },
       { q: '¿Qué expresión comprueba si turno es múltiplo de 3?', o: ['turno / 3 == 0', 'turno % 3 == 0', 'turno ** 3 == 0'], a: 1, e: 'Si al dividir entre 3 no sobra nada, el resto es 0.' },
+      { q: 'Para entrar hacen falta "al menos 18" puntos. ¿Cómo se escribe?', o: ['puntos > 18', 'puntos >= 18', 'puntos => 18'], a: 1, e: '«Al menos 18» incluye el 18. El = va siempre de segundo: >=.' },
+      { q: 'tiene_llave es true y nivel vale 2. ¿Qué da tiene_llave and nivel > 5?', o: ['true', 'false', 'Un error'], a: 1, e: 'Con and deben cumplirse las dos, y nivel > 5 es falso.' },
     ],
     reto: {
       t: 'Calculadora de daño', txt: R`Un golpe se calcula así: **ataque × 2 − defensa**, y nunca puede bajar de ~0~ ni pasar de ~99~.
@@ -279,6 +502,15 @@ func _ready():
 	print("%s tiene %d monedas" % [nombre, 12])
 	print("Tiempo: %.2f s" % 9.8765)
 	print("Puntos: %05d" % 340)` },
+      { tabla: ['Marca', 'Se reemplaza por', 'Ejemplo', 'Resultado'], filas: [
+        ['~%s~', 'cualquier valor', '~"%s" % true~', '~true~'],
+        ['~%d~', 'un entero', '~"%d" % 7.9~', '~7~'],
+        ['~%.1f~', 'un decimal con 1 cifra', '~"%.1f" % 2.78~', '~2.8~'],
+        ['~%5d~', 'un entero en 5 espacios', '~"%5d" % 42~', '~   42~'],
+        ['~%-5s~', 'un texto pegado a la izquierda', '~"%-5s|" % "ab"~', '~ab   |~'],
+        ['~%%~', 'el propio signo %', '~"%d%%" % 50~', '~50%~'],
+      ] },
+      { ojo: R`El signo ~%~ tiene **dos trabajos**. Entre números es el resto de una división: ~7 % 2~. Después de un texto, rellena sus marcas: ~"%d" % 7~. Godot decide según lo que haya a la izquierda.` },
       R`Con un solo valor basta escribirlo; con varios, van en una lista ~[ ]~ en el mismo orden que las marcas.
 
 Los textos también tienen **métodos**: acciones que se escriben después de un punto. Ninguno modifica el texto original, todos devuelven uno nuevo.`,
@@ -294,6 +526,8 @@ func _ready():
 	print("mapa.png".ends_with(".png"))
 	print("dragón" in frase)` },
       R`Para separar un texto en partes está ~split()~, y para unirlas, ~join()~. Las posiciones se cuentan desde **cero**: la primera letra es ~[0]~.`,
+      { cajas: ['G', 'o', 'd', 'o', 't'] },
+      R`Un texto es una fila de letras numeradas. ~"Godot"~ mide 5, pero su última posición es la ~4~, porque se empieza en ~0~. Los números de abajo cuentan desde el final: ~[-1]~ es siempre la última letra.`,
       { c: R`extends Node
 
 func _ready():
@@ -303,6 +537,13 @@ func _ready():
 	print(" + ".join(partes))
 	print("Godot"[0], "Godot"[4])` },
       R`Dentro de las comillas, ~\n~ hace un salto de línea y ~\t~ un tabulador.`,
+      R`La barra invertida ~\~ avisa de que el signo siguiente es especial. Así puedes escribir comillas dentro de un texto: ~"Dijo \"hola\""~. También puedes rodear el texto con comillas simples, ~'Dijo "hola"'~, o usar tres comillas ~"""~ para textos de varias líneas.`,
+      { c: R`extends Node
+
+func _ready():
+	print("Dijo \"hola\" y se fue")
+	print('Dijo "hola" y se fue')
+	print("Nombre:\tAria\nNivel:\t5")` },
     ],
     quiz: [
       { q: '¿Qué muestra print("%03d" % 7)?', o: ['7.000', '007', '37'], a: 1, e: '%03d completa con ceros hasta llegar a tres cifras.' },
@@ -351,6 +592,11 @@ func _ready():
 		print("Todo bien")
 
 	print("Esta línea se ejecuta siempre")` },
+      { tabla: ['Palabra', 'Cuántas puede haber', 'Lleva condición', 'Se lee'], filas: [
+        ['~if~', 'Una, siempre la primera', 'Sí', 'si…'],
+        ['~elif~', 'Ninguna o muchas', 'Sí', 'si no, pero si…'],
+        ['~else~', 'Ninguna o una, la última', 'No', 'en cualquier otro caso'],
+      ] },
       R`Godot revisa de arriba abajo y entra **solo en el primer bloque que se cumple**. Por eso el orden importa: si pusieras ~vida < 40~ primero, un personaje con 0 de vida nunca llegaría a «Fin del juego».
 
 Se pueden poner condiciones dentro de otras, aunque con ~and~ suele quedar más claro:`,
@@ -366,6 +612,22 @@ func _ready():
 		print("Tienes la llave, pero te falta nivel")
 	else:
 		print("Está cerrada")` },
+      R`**Varios** ~if~ **seguidos no son lo mismo que** ~if~ **con** ~elif~. Los ~if~ sueltos se revisan todos, uno por uno. En una cadena con ~elif~ gana el primero. Compara los dos resultados con el mismo puntaje:`,
+      { c: R`extends Node
+
+func _ready():
+	var puntos := 95
+
+	print("Con if sueltos:")
+	if puntos >= 50: print("  bronce")
+	if puntos >= 70: print("  plata")
+	if puntos >= 90: print("  oro")
+
+	print("Con elif:")
+	if puntos >= 90: print("  oro")
+	elif puntos >= 70: print("  plata")
+	elif puntos >= 50: print("  bronce")` },
+      R`Usa ~elif~ cuando solo **una** opción puede ser correcta, y ~if~ sueltos cuando pueden cumplirse **varias a la vez**, como «está envenenado» y «está cansado».`,
       R`Cuando solo eliges entre dos valores, existe una forma corta en una línea: ~valor_si if condición else valor_no~.`,
       { c: R`extends Node
 
@@ -374,6 +636,10 @@ func _ready():
 	var palabra := "moneda" if monedas == 1 else "monedas"
 	print(monedas, " ", palabra)` },
       R`Una condición no necesita ser un ~bool~. El ~0~, el texto vacío ~""~, la lista vacía y ~null~ cuentan como falso; lo demás, como verdadero. Por eso verás código como ~if enemigos:~.`,
+      { tabla: ['Valor', '¿Cuenta como verdadero?'], filas: [
+        ['~0~ y ~0.0~', 'No'], ['Cualquier otro número, también ~-1~', 'Sí'], ['~""~ (texto vacío)', 'No'], ['~"0"~ o ~"false"~', '**Sí**: son textos con algo dentro'], ['~[]~ y ~{}~ vacíos', 'No'], ['~null~', 'No'],
+      ] },
+      { ojo: R`Si un ~if~ no se comporta como esperas, imprime la condición antes: ~print(vida, " ", vida < 40)~. Ver el ~true~ o el ~false~ casi siempre revela el problema.` },
     ],
     quiz: [
       { q: 'En una cadena if / elif / else, ¿cuántos bloques se ejecutan?', o: ['Todos los que se cumplan', 'Como máximo uno, el primero que se cumple', 'Siempre dos, el if y el else'], a: 1, e: 'En cuanto un bloque se cumple, los siguientes se saltan.' },
@@ -430,6 +696,7 @@ func _ready():
 func _ready():
 	for i in 4:
 		print("Vuelta ", i)` },
+      R`¿Por qué se llama ~i~? Viene de *índice* y es solo una costumbre. Puedes ponerle el nombre que quieras: ~for vuelta in 4~. Si no vas a usar la variable, se escribe ~_~ o ~_i~ para indicarlo.`,
       R`Si necesitas otros límites usa ~range(inicio, fin, paso)~. El final tampoco se incluye.`,
       { c: R`extends Node
 
@@ -440,6 +707,13 @@ func _ready():
 	for cuenta in range(3, 0, -1):
 		print(cuenta, "...")
 	print("¡Despegue!")` },
+      { tabla: ['Escribes', 'Recorre', 'Se lee'], filas: [
+        ['~range(5)~', '0, 1, 2, 3, 4', 'cinco números desde el 0'],
+        ['~range(2, 6)~', '2, 3, 4, 5', 'del 2 hasta **antes** del 6'],
+        ['~range(0, 10, 3)~', '0, 3, 6, 9', 'del 0 hasta antes del 10, de 3 en 3'],
+        ['~range(5, 0, -1)~', '5, 4, 3, 2, 1', 'hacia atrás, del 5 hasta antes del 0'],
+        ['~range(5, 0)~', 'nada', 'sin paso negativo no puede bajar'],
+      ] },
       R`Un patrón que usarás siempre es el **acumulador**: una variable creada antes del bucle que va reuniendo el resultado.`,
       { c: R`extends Node
 
@@ -453,6 +727,10 @@ func _ready():
 	for i in 8:
 		barra += "#"
 	print(barra)` },
+      R`Para entender un bucle, haz lo que hace el computador: **síguelo a mano** en una tabla. Esto pasa en las primeras vueltas de la suma:`,
+      { tabla: ['Vuelta', 'n', 'total antes', 'total += n'], filas: [
+        ['1', '1', '0', '**1**'], ['2', '2', '1', '**3**'], ['3', '3', '3', '**6**'], ['4', '4', '6', '**10**'], ['…', '…', '…', '…'], ['10', '10', '45', '**55**'],
+      ] },
       R`También se recorren textos, letra por letra, y listas, elemento por elemento. Y un bucle puede ir dentro de otro: el de adentro da todas sus vueltas por cada vuelta del de afuera.`,
       { c: R`extends Node
 
@@ -462,6 +740,7 @@ func _ready():
 		for columna in 5:
 			linea += "[%d,%d] " % [fila, columna]
 		print(linea)` },
+      { ojo: R`El **acumulador va antes del bucle**. Si escribes ~var total := 0~ dentro, vuelve a cero en cada vuelta y al final solo queda el último número.` },
     ],
     quiz: [
       { q: '¿Qué valores toma i en for i in 3?', o: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3'], a: 1, e: 'Empieza en 0 y se detiene antes de llegar a 3. Son tres vueltas.' },
@@ -512,6 +791,10 @@ func _ready():
 		golpes += 1
 
 	print("Derrotado en ", golpes, " golpes")` },
+      R`Sigue la vida del jefe vuelta por vuelta. La condición se revisa **al inicio** de cada una, nunca a la mitad:`,
+      { tabla: ['Vuelta', '¿vida_jefe > 0?', 'vida_jefe después', 'golpes'], filas: [
+        ['1', '100 > 0, sí', '77', '1'], ['2', '77 > 0, sí', '54', '2'], ['3', '54 > 0, sí', '31', '3'], ['4', '31 > 0, sí', '8', '4'], ['5', '8 > 0, sí', '-15', '5'], ['—', '-15 > 0, **no**', 'termina', '5'],
+      ] },
       R`El riesgo es el **bucle infinito**: si la condición nunca llega a ser falsa, el juego se congela. Algo dentro del bloque tiene que acercarla al final. Esta página detiene esos bucles por ti; Godot no. Pruébalo:`,
       { c: R`extends Node
 
@@ -534,6 +817,10 @@ func _ready():
 			print("Sala 7: ¡el tesoro!")
 			break               # ya no hace falta seguir
 		print("Sala ", sala, ": un murciélago")` },
+      { tabla: ['Situación', 'Bucle'], filas: [
+        ['Repetir 10 veces', '~for~'], ['Recorrer una lista o un texto', '~for~'], ['Hasta que alguien pierda', '~while~'], ['Hasta reunir cierta cantidad', '~while~'],
+      ] },
+      { ojo: R`Con un bucle dentro de otro, ~break~ y ~continue~ afectan **solo al bucle más interno**. Para salir de los dos, pon el código en una función y usa ~return~.` },
     ],
     quiz: [
       { q: '¿Qué hace continue?', o: ['Termina el bucle por completo', 'Pasa directo a la siguiente vuelta', 'Repite la vuelta actual desde cero'], a: 1, e: 'break termina el bucle; continue solo abandona la vuelta en curso.' },
@@ -594,6 +881,12 @@ func _ready():
 	var total := calcular_precio(15, 3)
 	print("Total: ", total)
 	print("Con envío: ", calcular_precio(20, 2) + 5)` },
+      R`Los datos tienen dos nombres según desde dónde los mires. **Parámetro** es el hueco que declara la función (~precio~); **argumento** es el valor real que envías al llamarla (~15~). Se emparejan **por orden**: el primero con el primero.
+
+La primera línea de una función se llama **firma**, y así se lee:`,
+      { tabla: ['Trozo de la firma', 'Cómo se lee'], filas: [
+        ['~func~', 'Una función'], ['~calcular_precio~', 'llamada calcular_precio'], ['~precio: int~', 'que recibe un precio entero'], ['~cantidad: int~', 'y una cantidad entera'], ['~-> int~', 'y devuelve un entero'], ['~:~', 'hace lo siguiente:'],
+      ] },
       R`Los tipos van después de ~:~, y el de la respuesta después de ~->~. Si la función no devuelve nada, se marca ~-> void~. Escribirlos es opcional, pero Godot detecta errores antes de ejecutar.
 
 Un parámetro puede tener un **valor por defecto**. Quien llama a la función decide si lo cambia. Van siempre al final de la lista.`,
@@ -606,6 +899,20 @@ func _ready():
 	print(curar(50))
 	print(curar(50, 35))
 	print(curar(90))` },
+      R`**Mostrar no es devolver.** Esta es la confusión más frecuente con las funciones. ~print()~ escribe en la consola y ahí se acaba. ~return~ entrega el valor a quien llamó, que puede seguir usándolo.`,
+      { c: R`extends Node
+
+func doble_muestra(n: int):
+	print(n * 2)
+
+func doble_devuelve(n: int) -> int:
+	return n * 2
+
+func _ready():
+	var a = doble_muestra(5)      # aparece 10, pero no entrega nada
+	var b = doble_devuelve(5)     # no aparece nada, pero entrega 10
+	print("a vale ", a)
+	print("b vale ", b, " y puedo seguir: ", b + 1)` },
       R`Salir pronto con ~return~ evita condiciones anidadas y deja el caso principal a la vista:`,
       { c: R`extends Node
 
@@ -622,6 +929,7 @@ func _ready():
 	comprar("poción", 10)
 	comprar("espada", 80)` },
       R`Una buena función hace una sola cosa y su nombre es un verbo: ~calcular_precio~, ~abrir_puerta~, ~esta_vivo~.`,
+      { ojo: R`Si la función devuelve algo y lo ignoras, el resultado se pierde. ~curar(50)~ sola no cambia nada: hay que guardarla, ~vida = curar(vida)~.` },
     ],
     quiz: [
       { q: '¿Qué significa -> int en una función?', o: ['Que recibe un número entero', 'Que devuelve un número entero', 'Que se ejecuta una vez por segundo'], a: 1, e: 'Lo que va después de la flecha es el tipo del valor que entrega return.' },
@@ -661,6 +969,8 @@ func _ready():
     id: 'arrays', nivel: 1, t: 'Listas (Array)', min: 14, meta: 'Guardar muchos valores en orden, recorrerlos y modificarlos.',
     cuerpo: [
       R`Un **Array** guarda varios valores en orden, dentro de corchetes. A cada uno se llega por su posición, contando desde ~0~. Las posiciones negativas cuentan desde el final.`,
+      { cajas: ['poción', 'llave', 'mapa'] },
+      R`Imagina una fila de casilleros. El número de arriba es la posición, y se llama **índice**; el de abajo cuenta desde el final. Hay 3 elementos, pero el último índice es ~2~: siempre el tamaño menos uno.`,
       { c: R`extends Node
 
 func _ready():
@@ -679,6 +989,17 @@ Los métodos que más usarás:
 - ~pop_back()~ quita el último y te lo entrega.
 - ~has(x)~ dice si está, igual que ~x in lista~; ~find(x)~ da su posición, o ~-1~.
 - ~sort()~ ordena, ~reverse()~ invierte, ~shuffle()~ mezcla.`,
+      { tabla: ['Con lista = [5, 8, 5]', 'La lista queda', 'Entrega'], filas: [
+        ['~lista.append(9)~', '~[5, 8, 5, 9]~', 'nada'],
+        ['~lista.insert(1, 9)~', '~[5, 9, 8, 5]~', '—'],
+        ['~lista.erase(5)~', '~[8, 5]~, solo quita el primero', 'nada'],
+        ['~lista.remove_at(1)~', '~[5, 5]~', 'nada'],
+        ['~lista.pop_back()~', '~[5, 8]~', '~5~'],
+        ['~lista.find(8)~', 'no cambia', '~1~, la posición'],
+        ['~lista.count(5)~', 'no cambia', '~2~, las veces que está'],
+        ['~lista.slice(0, 2)~', 'no cambia', '~[5, 8]~, una copia del tramo'],
+      ] },
+      { ojo: R`~sort()~, ~reverse()~ y ~append()~ **cambian la lista y no devuelven nada**. Por eso ~var ordenada = lista.sort()~ no sirve: ordena primero, en su propia línea, y usa después la misma lista.` },
       { c: R`extends Node
 
 func _ready():
@@ -699,6 +1020,7 @@ func _ready():
 
 	for i in enemigos.size():
 		print(i + 1, ". ", enemigos[i])` },
+      { ojo: R`No quites elementos de una lista mientras la recorres con ~for~: las posiciones se corren y te saltas algunos. Recorre una copia, ~for x in lista.duplicate()~, o crea una lista nueva con los que quieres conservar.` },
       R`Puedes fijar el tipo de los elementos con ~Array[int]~. Y una advertencia: al hacer ~b = a~ **no se copia** la lista, las dos variables apuntan a la misma. Para copiar usa ~duplicate()~.`,
       { c: R`extends Node
 
@@ -763,6 +1085,9 @@ func _ready():
     id: 'diccionarios', nivel: 1, t: 'Diccionarios', min: 14, meta: 'Asociar claves con valores para describir cosas complejas.',
     cuerpo: [
       R`En una lista llegas a los datos por posición. En un **Dictionary** llegas por **clave**, casi siempre un texto. Es ideal para describir un objeto o contar cosas.`,
+      { tabla: ['', 'Array', 'Dictionary'], filas: [
+        ['Se escribe con', '~[ ]~', '~{ }~'], ['Llegas a un dato por', 'su posición: ~lista[0]~', 'su clave: ~d["vida"]~'], ['Sirve para', 'muchas cosas iguales, en orden', 'los datos de una cosa'], ['Ejemplo', 'los enemigos de la sala', 'la ficha de un enemigo'],
+      ] },
       { c: R`extends Node
 
 func _ready():
@@ -776,6 +1101,7 @@ func _ready():
 	heroe["escudo"] = true     # agregar
 	heroe.erase("clase")       # quitar
 	print(heroe)` },
+      R`Cada pareja se escribe ~clave: valor~, y las parejas se separan con comas. La misma instrucción ~d["escudo"] = true~ **crea** la clave si no existe y la **reemplaza** si ya estaba. No puede haber dos claves iguales.`,
       R`Leer una clave que no existe es un error. Hay dos formas seguras: preguntar con ~has()~ o ~in~, o usar ~get(clave, valor_por_defecto)~.`,
       { c: R`extends Node
 
@@ -807,6 +1133,18 @@ func _ready():
 	]
 	for articulo in tienda:
 		print("%-8s %4d" % [articulo["nombre"], articulo["precio"]])` },
+      R`Para llegar a un dato que está dentro de otro, encadena los corchetes de afuera hacia adentro. Lee ~juego["heroe"]["armas"][0]~ como «del juego, el héroe; de él, sus armas; de ellas, la primera».`,
+      { c: R`extends Node
+
+func _ready():
+	var juego := {
+		"nivel": 3,
+		"heroe": {"nombre": "Aria", "armas": ["arco", "daga"]},
+	}
+	print(juego["heroe"]["nombre"])
+	print(juego["heroe"]["armas"][0])
+	juego["heroe"]["armas"].append("espada")
+	print(juego["heroe"]["armas"].size())` },
     ],
     quiz: [
       { q: '¿Qué entrega datos.get("nivel", 1) si no existe la clave "nivel"?', o: ['Un error de clave inexistente', 'El valor 1', 'El valor null'], a: 1, e: 'El segundo argumento es el valor por defecto. Sin él, entregaría null.' },
@@ -903,6 +1241,9 @@ func _ready():
 	ejecutar(["atacar", "lobo", 10])
 	ejecutar([])
 	ejecutar(["bailar"])` },
+      { tabla: ['Patrón', 'Coincide con'], filas: [
+        ['~5~ o ~"norte"~', 'exactamente ese valor'], ['~1, 2, 3~', 'cualquiera de esos tres'], ['~_~', 'cualquier cosa'], ['~var x~', 'cualquier cosa, y la guarda en x'], ['~[1, _]~', 'una lista de dos elementos que empieza por 1'], ['~[1, ..]~', 'una lista que empieza por 1, del tamaño que sea'], ['~{"tipo": "orco", ..}~', 'un diccionario con esa pareja, y quizá más'],
+      ] },
       R`Para comparar rangos (~vida < 20~, ~vida < 50~) sigue siendo mejor ~if~. ~match~ brilla con valores concretos y, más adelante, con las máquinas de estados.`,
     ],
     quiz: [
@@ -989,6 +1330,19 @@ func _ready():
 		print("No lo encontré")
 	else:
 		print(enemigo["vida"])` },
+      R`Estos son los mensajes que más vas a encontrar en el editor. Están en inglés, así que vale la pena reconocerlos:`,
+      { tabla: ['Godot dice', 'Significa', 'Revisa'], filas: [
+        ['Identifier … not declared', 'No conoce ese nombre', 'Una letra cambiada, un ~var~ que falta, o comillas olvidadas'],
+        ['Expected ":" after …', 'Faltan los dos puntos', 'El final de la línea del ~if~, ~for~ o ~func~'],
+        ['Expected indented block', 'El bloque está vacío o sin sangría', 'La línea de abajo. Si aún no va nada, escribe ~pass~'],
+        ['Unexpected indentation', 'Sobra sangría', 'Los Tab al inicio de esa línea'],
+        ['Invalid operands … in operator', 'Esos dos tipos no se combinan', 'Convierte uno con ~str()~ o ~int()~'],
+        ['Out of bounds get index', 'Esa posición no existe', 'La última es el tamaño menos uno'],
+        ['… on a null instance', 'Usas algo que está vacío', 'Un nodo que no se encontró, o una variable sin valor'],
+        ['Too few arguments for …', 'Faltan datos al llamar la función', 'Cuántos parámetros declara'],
+        ['Not all code paths return a value', 'Hay un camino sin ~return~', 'El caso en que ningún ~if~ se cumple'],
+      ] },
+      R`**Un método que siempre funciona:** lee la línea que indica el error; si parece correcta, mira la **anterior**, porque a menudo el fallo empezó ahí (un paréntesis sin cerrar, por ejemplo). Cambia **una sola cosa** y vuelve a probar.`,
       R`Para los errores de lógica, la técnica básica es **imprimir valores intermedios** y comparar lo que esperas con lo que hay. ~prints()~ separa con espacios, y ~assert(condicion, mensaje)~ detiene el juego si algo que dabas por cierto no se cumple. En el editor de Godot también puedes pulsar junto al número de línea para poner un **punto de interrupción** y avanzar paso a paso.`,
       { c: R`extends Node
 
@@ -1069,6 +1423,9 @@ func _ready():
 	print(orco["vida"])
 	herir(orco, 50)
 	print(orco["vida"])` },
+      { tabla: ['Paso', 'Qué escribir', 'Cómo saber si va bien'], filas: [
+        ['1', '~calcular_dano~', 'Imprime el daño entre Aria y Orco: 9'], ['2', '~esta_vivo~', 'Prueba con vida 5 y con vida 0'], ['3', '~atacar~', 'Llámala una vez y mira el mensaje'], ['4', '~combatir~', 'Une todo en un ~while~'],
+      ] },
       R`Con esas piezas, el combate es un ~while~ que alterna turnos. Escribe tu versión en el reto. Cuando funcione, prueba a cambiar las estadísticas, agregar críticos con ~randf() < 0.2~ o un tercer personaje.`,
     ],
     quiz: [

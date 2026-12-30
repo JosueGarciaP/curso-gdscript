@@ -26,6 +26,7 @@ func _ready():
 	var puntajes: Array[int] = [90, 45]
 	var dato = "setenta"
 	puntajes.append(dato)`, falla: true },
+      R`Un tipo en la firma es también una **promesa**. ~func dano(e: Enemigo) -> int~ dice, sin leer nada más, qué necesita la función y qué te va a dar. Por eso ayuda tanto cuando vuelves a un proyecto después de meses.`,
       R`Con objetos, ~as~ intenta tratar un valor como cierto tipo. Si no lo es, entrega ~null~ en vez de fallar. Es la forma segura de trabajar con «algo» que chocó contigo.`,
       { c: R`extends Node
 
@@ -49,6 +50,9 @@ func _ready():
       R`Cuando de verdad puede llegar cualquier cosa, el tipo es ~Variant~.
 
 **Consejo:** en **Configuración del proyecto > Depuración > GDScript** puedes activar la advertencia «Untyped Declaration» para que Godot señale cada variable sin tipo. Es una gran forma de acostumbrarse.`,
+      { tabla: ['Situación', 'Qué escribir'], filas: [
+        ['El valor deja claro el tipo', '~var vida := 100~'], ['El valor no lo deja claro', '~var objetivo: Node2D = null~'], ['Lista de un solo tipo', '~var ids: Array[int] = []~'], ['Puede ser cualquier cosa', '~var dato: Variant~'], ['Algo que quizá no sea de esa clase', '~var e := cosa as Enemigo~ y comprobar ~null~'],
+      ] },
     ],
     quiz: [
       { q: '¿Qué entrega cosa as Enemigo si cosa no es un Enemigo?', o: ['null', 'Un Enemigo nuevo y vacío', 'Un error que detiene el juego'], a: 0, e: 'Por eso después se comprueba if enemigo == null.' },
@@ -148,6 +152,24 @@ func _ready():
 	print(danos.filter(func(d): return d >= 40))
 	print(danos.reduce(func(total, d): return total + d, 0))
 	print(danos.any(func(d): return d > 50))` },
+      R`No hay magia: ~map~ y ~filter~ hacen el mismo bucle que escribirías tú. Las dos versiones de este código dan el mismo resultado:`,
+      { c: R`extends Node
+
+func _ready():
+	var danos := [12, 45, 8, 60]
+
+	# A mano
+	var fuertes := []
+	for d in danos:
+		if d >= 40:
+			fuertes.append(d)
+	print(fuertes)
+
+	# Con filter: solo escribes la condición
+	print(danos.filter(func(d): return d >= 40))` },
+      { tabla: ['Método', 'Tu función recibe', 'Debe devolver', 'Obtienes'], filas: [
+        ['~map~', 'un elemento', 'el elemento transformado', 'una lista igual de larga'], ['~filter~', 'un elemento', '~true~ para conservarlo', 'una lista igual o más corta'], ['~reduce~', 'lo acumulado y un elemento', 'el nuevo acumulado', 'un solo valor'], ['~any~ / ~all~', 'un elemento', '~true~ o ~false~', 'un ~bool~'],
+      ] },
       R`Para ordenar objetos o diccionarios está ~sort_custom()~: tu función recibe dos elementos y responde si **el primero va antes**.`,
       { c: R`extends Node
 
@@ -265,6 +287,19 @@ func _ready():
 	var b := await cargar("enemigos", 0.5)
 	print(b)
 	print("Todo cargado")` },
+      R`Fíjate en el **orden** de los mensajes. La primera llamada no se espera, así que «sigo de largo» aparece antes de que termine:`,
+      { c: R`extends Node
+
+func tarea(nombre: String) -> void:
+	print(nombre, ": empieza")
+	await get_tree().create_timer(0.5).timeout
+	print(nombre, ": termina")
+
+func _ready():
+	tarea("A")
+	print("sigo de largo")
+	await tarea("B")
+	print("esperé a B")` },
       R`Puedes esperar **cualquier** señal, también las tuyas. Si la señal envía un dato, ~await~ te lo entrega. Aquí el juego espera a que pulses espacio:`,
       { c: R`extends Node2D
 
@@ -342,6 +377,9 @@ func _ready():
 	var e := Enemigo.new()
 	print("Este es el número ", e.id, " de ", Enemigo.creados)
 	print(Enemigo.dano_por_nivel(4))` },
+      { tabla: ['Declaración', '¿Cuántas copias hay?', '¿Puede cambiar?'], filas: [
+        ['~var vida~', 'Una por objeto', 'Sí'], ['~static var creados~', 'Una sola para toda la clase', 'Sí'], ['~const MAXIMO~', 'Una sola para toda la clase', 'No'],
+      ] },
       R`Una función ~static~ no tiene ~self~: no puede leer variables de un objeto concreto.
 
 A veces la clase base no tiene sentido por sí sola. ¿Qué área tiene una «figura»? Desde Godot 4.5, ~@abstract~ marca clases que **no se pueden crear** y funciones que las hijas están **obligadas** a escribir. Si olvidas una, Godot avisa antes de ejecutar.`,
@@ -504,6 +542,9 @@ func _ready():
 	mismo.vida = 1
 	print(original.vida, " ", copia.vida)` },
       R`Los parámetros de ~_init()~ de un recurso deben tener **valores por defecto**, porque el editor y ~duplicate()~ lo crean sin darle datos.`,
+      { tabla: ['Necesitas…', 'Usa'], filas: [
+        ['Algo que está en la escena y se mueve o suena', 'un nodo'], ['Datos que se editan en el inspector y se guardan en archivo', '~Resource~'], ['Un objeto de ayuda que solo vive en el código', '~RefCounted~'], ['Unos pocos datos sueltos y temporales', '~Dictionary~'],
+      ] },
     ],
     quiz: [
       { q: 'Dos enemigos usan el mismo orco.tres y uno le resta vida al recurso. ¿Qué pasa?', o: ['El otro también pierde vida', 'Solo cambia el primero', 'Godot crea una copia automática'], a: 0, e: 'Los recursos se comparten. Guarda el estado cambiante en el nodo.' },
@@ -588,6 +629,9 @@ func _ready():
 
 	var datos = JSON.parse_string(texto)
 	print(datos["nombre"], " ", datos["nivel"])` },
+      { tabla: ['Modo', 'Permite', 'Si el archivo no existe', 'Si ya existe'], filas: [
+        ['~FileAccess.READ~', 'leer', '~open()~ entrega ~null~', 'lo abre'], ['~FileAccess.WRITE~', 'escribir', 'lo crea', '**borra su contenido**'], ['~FileAccess.READ_WRITE~', 'ambas', '~open()~ entrega ~null~', 'lo abre sin borrar'],
+      ] },
       R`Mira la última línea: el nivel vuelve como ~4.0~. **JSON no distingue enteros de decimales**, así que todos los números regresan como ~float~. Conviértelos con ~int()~ al cargar. Tampoco conoce ~Vector2~: guarda ~x~ e ~y~ por separado.
 
 Al cargar hay que desconfiar: el archivo puede no existir, estar dañado o ser de una versión vieja a la que le faltan claves. ~get()~ con valor por defecto resuelve lo último.`,
@@ -724,6 +768,10 @@ func _ready():
 		var siguiente := actual.actualizar(0.5)
 		if siguiente != "":
 			cambiar(siguiente)` },
+      R`Sigue la ejecución del ejemplo turno por turno. Cada cambio llama primero a ~salir()~ del estado viejo y después a ~entrar()~ del nuevo:`,
+      { tabla: ['Turno', 'Estado', 'Devuelve', 'Qué ocurre'], filas: [
+        ['1', 'Dormido', '~""~', 'sigue durmiendo'], ['2', 'Dormido', '~"Alerta"~', 'descansó 1 segundo: despierta'], ['3', 'Alerta', '~"Dormido"~', 'se vuelve a dormir y el descanso empieza de 0'], ['4', 'Dormido', '~""~', 'sigue durmiendo'], ['5', 'Dormido', '~"Alerta"~', 'despierta otra vez'],
+      ] },
       R`Lo que ganas:
 
 - Cada estado guarda **sus propias variables** (~descanso~) y las reinicia al entrar.
@@ -906,6 +954,9 @@ func _ready():
 - Nodos **cercanos** (padre e hijo): señales y llamadas directas.
 - Sistemas **lejanos** (enemigo y logros): bus de eventos.
 - Datos que **sobreviven** al cambio de escena: autoload.`,
+      { tabla: ['Quién avisa a quién', 'Herramienta'], filas: [
+        ['Padre a hijo', 'Llamada directa: ~$Arma.disparar()~'], ['Hijo a padre', 'Señal del hijo'], ['Un nodo a muchos del mismo tipo', 'Grupo: ~call_group()~'], ['Sistemas que no se conocen', 'Bus de eventos'],
+      ] },
     ],
     quiz: [
       { q: '¿Qué característica define a un autoload?', o: ['Existe durante todo el juego, aunque cambies de escena', 'Se crea de nuevo al comienzo de cada nivel', 'Guarda su contenido en el disco de forma automática'], a: 0, e: 'Para guardarlo en disco tienes que escribirlo tú, como viste en Guardar y cargar partida.' },
@@ -1002,6 +1053,9 @@ func _ready():
 	tween.tween_property(self, "position:y", 220, 1.2)
 	tween.tween_interval(0.3)
 	tween.tween_property(self, "position:y", 60, 0.8).set_trans(Tween.TRANS_BACK)`, escena: { main: nodo('Pelota', 'moneda', [240, 40], [36, 36]) } },
+      { tabla: ['Curva', 'Sensación', 'Va bien para'], filas: [
+        ['~TRANS_LINEAR~', 'constante, mecánica', 'barras de progreso'], ['~TRANS_SINE~', 'suave', 'flotar, latir, aparecer'], ['~TRANS_BACK~', 'se pasa un poco y vuelve', 'botones y paneles'], ['~TRANS_BOUNCE~', 'rebota', 'objetos que caen'], ['~TRANS_ELASTIC~', 'como un resorte', 'golpes, premios'],
+      ] },
       R`~"position:y"~ anima solo un componente. ~parallel()~ hace que el siguiente paso ocurra a la vez que el anterior, y ~set_loops()~ repite todo sin fin.`,
       { c: R`extends Node2D
 
@@ -1073,6 +1127,7 @@ func abrir() -> void:
     id: 'rendimiento', nivel: 3, t: 'Rendimiento y reutilización', min: 14, meta: 'Medir antes de optimizar y evitar el trabajo innecesario.',
     cuerpo: [
       R`La primera regla es **medir**. Casi siempre el problema no está donde uno cree. Godot trae un **Profiler** (panel inferior, pestaña Depurador) que muestra cuánto tarda cada función. Para comparar dos versiones rápidamente, mide con ~Time~:`,
+      R`¿Cuánto es «lento»? A 60 FPS, cada fotograma dispone de unos **16.7 milisegundos** para hacer todo: tu código, la física y el dibujo. Si una función tarda 0.1 ms, optimizarla no se notará. Si tarda 8 ms, ahí está el problema.`,
       { c: R`extends Node
 
 func _ready():
@@ -1250,6 +1305,10 @@ func alcanzables(inicio: Vector2i, pasos: int) -> int:
 func _ready():
 	print("Con 1 paso: ", alcanzables(Vector2i.ZERO, 1))
 	print("Con 3 pasos: ", alcanzables(Vector2i.ZERO, 3))` },
+      { tabla: ['Vuelta', 'Sale de la cola', 'Entran', 'Distancia'], filas: [
+        ['1', 'el inicio', 'sus 4 vecinas', '1'], ['2 a 5', 'cada una de esas 4', 'las vecinas aún no vistas', '2'], ['siguientes', 'las de distancia 2', 'las vecinas aún no vistas', '3'],
+      ] },
+      R`La clave está en **sacar por delante y agregar por detrás**. Así ninguna casilla lejana se adelanta a una cercana. Si en cambio sacaras la última agregada, el algoritmo se iría por un pasillo hasta el fondo, y el camino encontrado podría no ser el más corto.`,
       R`Es la misma idea que usa un juego de tácticas para pintar las casillas a las que puede moverse una unidad.
 
 Para reconstruir el camino, partes de la meta y sigues ~viene_de~ hacia atrás hasta el inicio. Al final inviertes la lista.
@@ -1407,6 +1466,9 @@ func _ready():
 	var j := Jugador.new()
 	ejecutar(j, "set velocidad 350.0")
 	ejecutar(j, "call curar 25")` },
+      { tabla: ['Forma directa', 'Con el nombre en texto'], filas: [
+        ['~j.vida~', '~j.get("vida")~'], ['~j.vida = 5~', '~j.set("vida", 5)~'], ['~j.curar(5)~', '~j.call("curar", 5)~'],
+      ] },
       R`El precio es que Godot no puede revisar esos nombres por ti: un error de escritura se descubre al ejecutar. Úsalo donde aporte, no por costumbre.
 
 Por último, puedes hacer que **tu clase funcione en un** ~for~ con tres funciones especiales. ~estado~ es una lista de un elemento donde guardas por dónde vas.`,
@@ -1524,6 +1586,9 @@ func _ready():
 El script va en el nodo ~Juego~. Sus hijos son ~Nave~ (~Area2D~), ~Titulo~ y ~Puntaje~ (~Label~). La escena ~res://meteoro.tscn~ ya cae sola con la velocidad de su variable ~velocidad~ y se borra al salir por abajo.
 
 Trabaja por partes y ejecuta después de cada una: primero el movimiento, luego los meteoritos, después el choque y al final el récord.`,
+      { tabla: ['Paso', 'Qué construir', 'Prueba'], filas: [
+        ['1', '~intervalo()~ y ~empezar()~', 'Espacio oculta el título'], ['2', 'Movimiento y puntaje', 'La nave no se sale y el número sube'], ['3', '~crear_meteoro()~ con ritmo', 'Caen cada vez más seguido'], ['4', 'Choque y ~terminar()~', 'Al chocar aparece el título'], ['5', 'Récord en disco', 'Sigue ahí al empezar otra partida'],
+      ] },
       R`**¿Y después del curso?** Abre Godot y rehace este juego desde cero en el editor, con tus propios dibujos. Agrega sonido, un menú y una segunda pantalla. Terminar un juego pequeño enseña más que empezar diez grandes.`,
     ],
     quiz: [

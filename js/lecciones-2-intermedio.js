@@ -19,6 +19,9 @@ func _ready():
 	rotation_degrees = 15
 	scale = Vector2(2, 2)
 	print(name, " está en ", position)`, escena: { main: jugador } },
+      { tabla: ['Propiedad', 'Tipo', 'Qué controla'], filas: [
+        ['~position~', '~Vector2~', 'Dónde está, medido desde su **padre**'], ['~global_position~', '~Vector2~', 'Dónde está, medido desde el origen del mundo'], ['~rotation~', '~float~', 'Giro en radianes. ~rotation_degrees~ usa grados'], ['~scale~', '~Vector2~', 'Tamaño: 1 es normal, 2 es el doble'], ['~modulate~', '~Color~', 'Tinte y transparencia'], ['~visible~', '~bool~', 'Si se dibuja o no'],
+      ] },
       R`Para llegar a un nodo hijo se usa ~$Nombre~. Es una forma corta de ~get_node("Nombre")~. Con ~get_parent()~ subes al padre. Aquí el jugador tiene un hijo ~Label~ llamado ~Etiqueta~:`,
       { c: R`extends Node2D
 
@@ -27,6 +30,10 @@ func _ready():
 	$Etiqueta.modulate = Color.TOMATO
 	print("Mi padre es ", get_parent().name)
 	print("Tengo ", get_child_count(), " hijo")`, escena: { main: { ...jugador, kids: [{ t: 'Label', n: 'Etiqueta', pos: [-20, -46], text: '...' }] } } },
+      R`Llegar a un nodo es como dar una dirección en un edificio: depende de dónde estés parado.`,
+      { tabla: ['Escribes', 'Llega a'], filas: [
+        ['~$Arma~', 'un hijo directo llamado Arma'], ['~$Arma/Filo~', 'un hijo de ese hijo'], ['~$"../Enemigo"~', 'un hermano: ~..~ sube al padre'], ['~get_parent()~', 'el padre'], ['~%Marcador~', 'un nodo marcado como «nombre único», esté donde esté'],
+      ] },
       R`Si ese nodo no existe, ~$Nombre~ devuelve ~null~ y la línea que lo usa falla. Casi siempre es porque el nombre no coincide exactamente con el del árbol.
 
 Al empezar el juego aún no conviene pedir hijos en la declaración de una variable, porque puede que no estén listos. ~@onready~ lo resuelve: espera al momento de ~_ready()~.`,
@@ -77,6 +84,9 @@ func _process(delta):
       R`~delta~ son los segundos que pasaron desde el fotograma anterior, unos ~0.016~ a 60 fotogramas por segundo. Multiplicar por ~delta~ convierte «por fotograma» en «**por segundo**»: el juego va igual de rápido en un equipo lento que en uno rápido.
 
 Sin ~delta~, ~position.x += 5~ avanza 300 píxeles por segundo a 60 FPS, pero 720 a 144 FPS. Con ~delta~, ~150 * delta~ siempre son 150 píxeles por segundo.`,
+      { tabla: ['Equipo', 'delta', 'Cada fotograma avanza', 'En 1 segundo'], filas: [
+        ['30 FPS', '0.033', '150 × 0.033 = 5 px', '30 × 5 = **150 px**'], ['60 FPS', '0.0167', '150 × 0.0167 = 2.5 px', '60 × 2.5 = **150 px**'], ['144 FPS', '0.0069', '150 × 0.0069 = 1.04 px', '144 × 1.04 = **150 px**'],
+      ] },
       { c: R`extends Node2D
 
 var velocidad := 150.0
@@ -95,6 +105,10 @@ func _process(delta):
 	position.y = 135 + sin(tiempo * 3) * 40
 	$Etiqueta.text = "%.1f s" % tiempo`, escena: { main: { ...jugador, look: 'moneda', size: [40, 40], kids: [{ t: 'Label', n: 'Etiqueta', pos: [-16, -50], text: '' }] } } },
       R`Existe además ~_physics_process(delta)~, que se llama a un ritmo fijo de 60 veces por segundo. Se usa para lo que choca con otras cosas; lo verás con los personajes.`,
+      { tabla: ['Función', 'Cuándo la llama Godot', 'Para qué'], filas: [
+        ['~_ready()~', 'Una vez, al empezar', 'Preparar valores y conectar señales'], ['~_process(delta)~', 'En cada fotograma, ritmo variable', 'Movimientos simples, animación, textos'], ['~_physics_process(delta)~', '60 veces por segundo, ritmo fijo', 'Personajes y todo lo que choca'],
+      ] },
+      { ojo: R`Un ~print()~ dentro de ~_process()~ escribe unas 60 líneas por segundo. Úsalo solo un momento, para depurar. Y no crees ahí variables que deban recordarse: ~var tiempo := 0.0~ dentro de la función vuelve a cero en cada fotograma.` },
     ],
     quiz: [
       { q: '¿Para qué se multiplica la velocidad por delta?', o: ['Para que vaya igual de rápido con cualquier cantidad de FPS', 'Para que el objeto acelere poco a poco en cada segundo', 'Para que el movimiento solo ocurra una vez por segundo'], a: 0, e: 'delta compensa la duración de cada fotograma.' },
@@ -152,6 +166,9 @@ func _process(delta):
 - ~is_action_just_pressed~: ¿se pulsó **en este fotograma**? Para saltar, disparar o abrir menús, cosas que pasan una sola vez.
 
 Para moverte en las cuatro direcciones, ~Input.get_vector()~ lo resume en una línea. Devuelve un vector con la dirección, y en diagonal no va más rápido.`,
+      { tabla: ['Fotograma', 'La tecla', 'is_action_pressed', 'is_action_just_pressed'], filas: [
+        ['1', 'suelta', 'false', 'false'], ['2', 'la pulsas', '**true**', '**true**'], ['3', 'sigue pulsada', '**true**', 'false'], ['4', 'sigue pulsada', '**true**', 'false'], ['5', 'la sueltas', 'false', 'false'],
+      ] },
       { c: R`extends Node2D
 
 var velocidad := 180.0
@@ -212,6 +229,9 @@ func _process(delta):
       R`Un ~Vector2~ es un par de números, ~x~ e ~y~. Según el uso significa una **posición** (dónde está algo), una **dirección** (hacia dónde) o una **velocidad** (hacia dónde y cuánto).
 
 Se suman, se restan y se multiplican por un número. Restar dos posiciones, ~destino - origen~, da la flecha que va de una a otra.`,
+      { tabla: ['Operación', 'Resultado', 'Significado'], filas: [
+        ['~Vector2(3, 1) + Vector2(2, 4)~', '~(5.0, 5.0)~', 'Suma x con x, e y con y. Sirve para moverse'], ['~Vector2(3, 1) * 2~', '~(6.0, 2.0)~', 'Misma dirección, el doble de largo'], ['~-Vector2(3, 1)~', '~(-3.0, -1.0)~', 'La dirección contraria'], ['~Vector2(3, 4).length()~', '~5.0~', 'Cuánto mide la flecha'],
+      ] },
       { c: R`extends Node
 
 func _ready():
@@ -247,6 +267,7 @@ func _process(delta):
 func _process(delta):
 	var meta: Vector2 = $"../Meta".position
 	position = position.lerp(meta, 3 * delta)`, escena: { main: { ...jugador, pos: [60, 220] }, world: [{ t: 'Node2D', n: 'Meta', pos: [400, 60], size: [24, 24], look: 'estrella' }] } },
+      { ojo: R`No se puede sumar un número a un vector: ~position + 5~ es un error, porque Godot no sabe si va a x o a y. Escribe ~position.x += 5~ o ~position += Vector2(5, 0)~.` },
     ],
     quiz: [
       { q: '¿Qué hace normalized() con un vector?', o: ['Conserva la dirección y deja su longitud en 1', 'Redondea sus dos componentes al entero más cercano', 'Coloca el vector en el centro de la pantalla'], a: 0, e: 'Queda una dirección pura, lista para multiplicar por una velocidad.' },
@@ -303,6 +324,9 @@ func _ready():
 
 	aria.herir(30)
 	orco.herir(120)` },
+      { tabla: ['Palabra', 'Significa', 'En el ejemplo'], filas: [
+        ['Clase', 'El molde', '~Personaje~'], ['Objeto o instancia', 'Algo concreto hecho con el molde', '~aria~ y ~orco~'], ['Propiedad', 'Un dato que guarda cada objeto', '~vida~'], ['Método', 'Una función que pertenece a la clase', '~herir()~'], ['~.~ (punto)', '«de este objeto»', '~aria.vida~: la vida **de** aria'],
+      ] },
       R`~Personaje.new()~ fabrica un objeto. Para darle datos desde el principio existe el **constructor** ~_init()~, que se ejecuta al crear el objeto. Ahí, ~self.vida~ distingue la variable del objeto del parámetro con el mismo nombre.`,
       { c: R`extends Node
 
@@ -324,6 +348,7 @@ func _ready():
 	var grupo := [Personaje.new("Aria"), Personaje.new("Bruno", 0)]
 	for p in grupo:
 		print(p, " ¿vive? ", p.esta_vivo())` },
+      R`~self~ significa «**yo mismo**»: el objeto en el que se está ejecutando el código. Dentro de ~herir()~, ~vida~ y ~self.vida~ son lo mismo, así que casi siempre se omite. Se necesita para entregarte a otro, por ejemplo ~arma.duenio = self~, o cuando un parámetro tiene el mismo nombre que la propiedad. En este curso se evita eso último con el prefijo ~p_~, de «parámetro».`,
       R`~_to_string()~ decide cómo se ve el objeto al imprimirlo.
 
 En Godot, **cada archivo de script ya es una clase**. Todo lo que has escrito con ~extends~ lo es. Si le pones ~class_name~, podrás usarla por su nombre en todo el proyecto:`,
@@ -458,6 +483,10 @@ func _ready():
       R`~is~ comprueba si un objeto pertenece a una clase o a alguna de sus hijas. Úsalo con moderación: si te ves escribiendo muchos ~if x is ...~, seguramente falta un método en la clase base.
 
 Un consejo de diseño: en Godot, muchas veces es mejor **componer** (agregar nodos hijos que hacen una cosa) que heredar en cadenas largas.`,
+      { tabla: ['Pregunta', 'Relación', 'Usa'], filas: [
+        ['¿Un orco **es un** enemigo?', 'es un', 'Herencia: ~class Orco extends Enemigo~'], ['¿Un orco **tiene un** arma?', 'tiene un', 'Una variable: ~var arma: Arma~'],
+      ] },
+      R`Si la frase «es un» suena rara, no heredes. Un personaje no *es* una mochila, *tiene* una mochila.`,
     ],
     quiz: [
       { q: '¿Qué hace super.herir(5) dentro de una clase hija?', o: ['Ejecuta herir() tal como está en la clase base', 'Ejecuta herir() en todos los objetos de la clase', 'Ejecuta herir() con el quíntuple de daño'], a: 0, e: 'super da acceso a la versión de la clase de la que se hereda.' },
@@ -544,6 +573,9 @@ func _ready():
 	vida -= 30
 	vida += 500
 	vida -= 999` },
+      { tabla: ['Línea', '¿Pasa por el set?'], filas: [
+        ['~vida = 50~', 'Sí'], ['~vida -= 10~', 'Sí: lee, resta y asigna'], ['~jugador.vida = 50~, desde otro script', 'Sí'], ['~var vida := 100~, el valor inicial', 'No'], ['~vida = …~ dentro del propio ~set~', 'No, guarda directo'],
+      ] },
       R`~nueva~ es el valor que quieren asignar. Dentro del ~set~, escribir ~vida = ...~ guarda directamente, sin volver a llamarse a sí mismo.
 
 Con ~get~ controlas lo que se lee. Es útil para valores que se **calculan** a partir de otros y nunca se desactualizan:`,
@@ -652,6 +684,10 @@ func cambiar_a(nuevo: Estado) -> void:
 	estado = nuevo
 	modulate = Color.TOMATO if estado == Estado.PERSECUCION else Color.WHITE
 	print("Ahora: ", Estado.find_key(estado))`, escena: { controles: true, main: { t: 'Node2D', n: 'Guardia', pos: [80, 70], size: [32, 32], look: 'enemigo' }, world: [{ t: 'Node2D', n: 'Jugador', pos: [240, 230], size: [32, 32], look: 'robot', src: 'extends Node2D\nfunc _process(d):\n\tposition += Input.get_vector("ui_left","ui_right","ui_up","ui_down") * 150 * d\n\tposition = position.clamp(Vector2(16,16), Vector2(464,254))\n' }] } },
+      R`Antes de programar una máquina de estados, dibújala en una tabla. Si una fila no está clara en el papel, tampoco lo estará en el código:`,
+      { tabla: ['Estado actual', 'Si ocurre…', 'Pasa a'], filas: [
+        ['PATRULLA', 'el jugador está a menos de 110 px', 'PERSECUCION'], ['PERSECUCION', 'el jugador está a más de 170 px', 'PATRULLA'],
+      ] },
       R`Cambiar de estado siempre a través de una función, como ~cambiar_a()~, te da un único lugar para reproducir sonidos, cambiar animaciones o depurar. Fíjate en que la distancia para dejar de perseguir (170) es mayor que la de empezar (110): así el guardia no duda en el límite.`,
     ],
     quiz: [
@@ -734,6 +770,9 @@ func actualizar_barra(cantidad: int) -> void:
 
 func reproducir_sonido(_cantidad: int) -> void:
 	print("♪ ¡ay!")` },
+      { tabla: ['Paso', 'Código', 'Comparación'], filas: [
+        ['Declarar', '~signal herido(vida_restante)~', 'Crear un canal de noticias'], ['Conectar', '~herido.connect(actualizar_barra)~', 'Suscribirse al canal'], ['Emitir', '~herido.emit(vida)~', 'Publicar la noticia: les llega a todos los suscritos'],
+      ] },
       R`Al conectar se escribe el nombre de la función **sin paréntesis**: no la llamas, la entregas para que la señal la llame después. La función debe aceptar los datos que envía la señal. El guion bajo en ~_cantidad~ indica que a propósito no lo usas.
 
 Los nodos de Godot ya traen señales: ~Button~ tiene ~pressed~, ~Timer~ tiene ~timeout~, ~Area2D~ tiene ~body_entered~ y ~area_entered~. Aquí un ~Timer~ avisa cada segundo:`,
@@ -767,6 +806,11 @@ func _ready():
 func registrar(oro: int, lugar: String) -> void:
 	print("[registro] ", lugar, ": ", oro)` },
       R`**En el editor de Godot:** con un nodo seleccionado, la pestaña **Señales** (junto al Inspector) muestra las que tiene. Con doble clic la conectas y Godot crea la función con un nombre como ~_on_boton_pressed~.`,
+      { ojo: R`Si una señal «no hace nada», revisa en este orden:
+
+- ¿Se ejecutó ~connect()~ **antes** de emitir?
+- ¿Se emite de verdad? Pon un ~print()~ justo antes de ~emit()~.
+- ¿La función recibe **la misma cantidad** de datos que envía la señal?` },
     ],
     quiz: [
       { q: '¿Cuál de estas líneas conecta bien la señal?', o: ['herido.connect(actualizar())', 'herido.connect(actualizar)', 'herido.emit(actualizar)'], a: 1, e: 'Sin paréntesis: se entrega la función, no su resultado.' },
@@ -885,6 +929,9 @@ enum Tipo { FUEGO, HIELO, RAYO }
       R`~@export~ necesita saber el tipo, ya sea escrito (~: float~) o deducido con ~:=~. Un detalle que confunde: si cambias el valor en el inspector, **gana el inspector** sobre el del código.
 
 Las anotaciones son palabras que empiezan con ~@~ y modifican lo que viene después. Ya conoces ~@onready~ y ~@export~. Otra es ~@tool~, que ejecuta el script dentro del propio editor.`,
+      { tabla: ['Anotación', 'Cuándo recibe su valor', 'Úsala para'], filas: [
+        ['~@export~', 'Antes de empezar, desde el inspector', 'Lo que quieras ajustar sin tocar código'], ['~@onready~', 'Justo antes de ~_ready()~', 'Guardar nodos hijos'], ['ninguna', 'Al crear el objeto', 'Todo lo demás'],
+      ] },
     ],
     quiz: [
       { q: 'El código dice @export var vida := 50 y en el inspector pusiste 80. ¿Con cuánto empieza?', o: ['Con 50', 'Con 80', 'Con 130'], a: 1, e: 'El valor del inspector se guarda en la escena y reemplaza al del código.' },
@@ -946,6 +993,10 @@ func _physics_process(delta):
       R`La gravedad **suma velocidad** poco a poco, por eso la caída acelera. ~velocity~ ya está en píxeles por segundo y ~move_and_slide()~ aplica ~delta~ por su cuenta: no lo multipliques otra vez al moverte. A la aceleración sí.
 
 Para saltar, das de golpe una velocidad **hacia arriba**, que en Godot es negativa, y solo si está en el suelo.`,
+      R`Mira cómo cambia ~velocity.y~ en un salto. La gravedad suma siempre la misma cantidad, y eso dibuja la curva:`,
+      { tabla: ['Momento', 'velocity.y', 'El personaje'], filas: [
+        ['Al saltar', '-380', 'sube rápido'], ['0.2 s después', '-200', 'sube más lento'], ['0.42 s después', 'casi 0', 'está en lo más alto'], ['0.6 s después', '160', 'baja'], ['Al tocar el suelo', '0', 'move_and_slide() lo detiene'],
+      ] },
       { c: R`extends CharacterBody2D
 
 const VELOCIDAD := 160.0
@@ -1038,6 +1089,9 @@ func _ready():
 		moneda.position = Vector2(70 + i * 68, 60 + (i % 2) * 40)
 		add_child(moneda)
 	print("Hijos: ", get_child_count())`, escena: { main: { t: 'Node2D', n: 'Nivel', pos: [0, 0] } }, res: { 'res://moneda.tscn': moneda(0, 0) } },
+      { tabla: ['Código', 'Qué hace', 'Comparación'], filas: [
+        ['~preload("….tscn")~', 'Carga el archivo al abrir el script', 'Tener el plano'], ['~load("….tscn")~', 'Lo carga en ese momento. La ruta puede variar', 'Ir a buscar el plano'], ['~instantiate()~', 'Crea un nodo nuevo a partir de la escena', 'Construir la casa'], ['~add_child(nodo)~', 'Lo pone en el juego', 'Colocarla en el barrio'], ['~queue_free()~', 'Lo elimina', 'Demolerla'],
+      ] },
       R`Para eliminar un nodo usa ~queue_free()~: lo borra al terminar el fotograma, cuando ya nadie lo está usando. No lo uses después: cualquier variable que lo guardara apunta a algo eliminado.
 
 Los **grupos** son etiquetas. Con ~add_to_group("enemigos")~ marcas nodos, y luego los buscas o les das órdenes a todos a la vez, sin guardar una lista. Pulsa espacio:`,
@@ -1148,6 +1202,9 @@ func _ready():
       R`Usa un ~bool~ como ~jugando~ para detener todo cuando termine el tiempo. Un ~return~ al inicio de ~_process()~ basta.
 
 Cuando lo tengas, algunas ideas para ampliarlo: monedas que dan segundos extra, un enemigo que persigue, velocidad que aumenta con el puntaje.`,
+      { tabla: ['Paso', 'Qué construir', 'Prueba'], filas: [
+        ['1', 'Movimiento', 'El robot se mueve con las flechas'], ['2', 'Tiempo', 'El reloj baja y se detiene en 0'], ['3', 'Monedas', 'Al tocarla cambia de lugar'], ['4', 'Marcador', 'El texto sube con cada moneda'],
+      ] },
     ],
     quiz: [
       { q: '¿Cuál es una buena forma de detener el juego al acabar el tiempo?', o: ['Salir de _process() con return si jugando es false', 'Borrar todas las funciones del script con queue_free()', 'Dividir la velocidad entre cero para que no se mueva'], a: 0, e: 'Una bandera comprobada al inicio deja el resto del código intacto.' },

@@ -87,7 +87,7 @@
       const op = OPS.find(o => src.startsWith(o, i));
       if (!op) E('No entiendo el carácter «' + c + '» en esta posición.', 'Invalid character "' + c + '".');
       if ('([{'.includes(op)) depth++; if (')]}'.includes(op)) depth = Math.max(0, depth - 1);
-      i += op.length; push('op', op);
+      i += op.length; push('op', op, op === '-' && /[0-9.]/.test(src[i] || '') ? { pegado: true } : null);
     }
     // Sangría y salto de línea reales de cada token, también dentro de paréntesis.
     const lines = src.split('\n'); let last = 0;
@@ -380,19 +380,19 @@
       return a;
     }
     unary() {
-      const t = this.cur(), line = t.line;
+      const t = this.cur(), line = t.line; let a;
       if (t.t === 'op') {
-        if (t.v === '-' || t.v === '+' || t.v === '~') {
-          this.p++; const a = this.unary();
-          if (t.v === '-' && a.k === 'lit' && (typeof a.v === 'bigint' || typeof a.v === 'number')) return { k: 'lit', v: -a.v, line };
-          return { k: 'un', op: t.v, a, line };
-        }
+        const nx = this.k[this.p + 1];
+        // Como en Godot, un menos pegado a un número forma parte del número: -2 ** 2 es 4.
+        if (t.v === '-' && t.pegado && (nx.t === 'int' || nx.t === 'float')) { this.p += 2; return this.pow({ k: 'lit', v: -nx.v, line }); }
+        if (t.v === '-' || t.v === '+' || t.v === '~') { this.p++; return { k: 'un', op: t.v, a: this.unary(), line }; }
         if (t.v === '!') { this.p++; return { k: 'un', op: 'not', a: this.unary(), line }; }
       }
-      let a = this.postfix();
-      if (this.is('**')) { this.p++; a = { k: 'bin', op: '**', a, b: this.unary(), line }; while (this.is('**')) { this.p++; a = { k: 'bin', op: '**', a, b: this.unary(), line }; } }
-      return a;
+      a = this.postfix(); return this.pow(a);
     }
+    // Las potencias se agrupan de izquierda a derecha: 2 ** 3 ** 2 es (2 ** 3) ** 2.
+    pow(a) { while (this.is('**')) { const line = this.raw().line; this.p++; a = { k: 'bin', op: '**', a, b: this.powArg(), line }; } return a; }
+    powArg() { const t = this.cur(); if (t.t === 'op' && (t.v === '-' || t.v === '+' || t.v === '~')) { this.p++; const a = this.powArg(); return t.v === '-' && a.k === 'lit' && (typeof a.v === 'bigint' || typeof a.v === 'number') ? { ...a, v: -a.v } : { k: 'un', op: t.v, a, line: t.line }; } return this.postfix(); }
     args() {
       const a = []; this.nonl++; const l0 = this.prevLine();
       while (!this.is(')')) {
