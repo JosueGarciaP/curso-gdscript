@@ -2,6 +2,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191d);--ink:light-dark(#10222b,#e9f0f2);--sub:light-dark(#48616b,#a5b8bf);--line:light-dark(#d5e0e4,#2a3a41);--pan:light-dark(#eaf4f7,#182429);--pet:#0f4c5c;--link:light-dark(#0f5c70,#7fcbe0);--sol:#ffcf56;--tom:light-dark(#cf3526,#e2503f);--ok:light-dark(#1d7a3f,#6fd08c);--mal:light-dark(#b3261e,#ff9d8f);--ed:#1b2228;--ed2:#242d34;--edl:#35414a;--edt:#dfe6ea;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+/* Sin ligaduras: <= y := deben verse tal como se escriben. */
+*{font-variant-ligatures:none!important}
 [hidden]{display:none!important}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
