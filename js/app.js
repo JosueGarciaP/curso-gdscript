@@ -61,7 +61,10 @@
   const inicio = () => {
     const t = Object.keys(S.hechas).filter(k => porId[k]).length, s = donde(), b = $('#seguir'), v = Object.keys(S.vis).length;
     b.textContent = t === CURSO.length ? 'Repasar desde el principio' : !t && !v ? 'Empezar por la primera lección' : 'Continuar: ' + s.t; $('#ver').hidden = !t && !v; b.href = '#l-' + (t === CURSO.length ? CURSO[0] : s || CURSO[0]).id;
-    $('#avance').innerHTML = [1, 2, 3].map(n => { const L = CURSO.filter(l => l.nivel === n), h = L.filter(l => S.hechas[l.id]).length; return `<div><span>${NIV[n]}</span><i><b style="width:${h / L.length * 100}%"></b></i><span>${h}/${L.length}</span></div>`; }).join(''); mapa();
+    $('#avance').innerHTML = [1, 2, 3].map(n => {
+      const L = CURSO.filter(l => l.nivel === n), h = L.filter(l => S.hechas[l.id]).length, a = L.filter(l => S.vis[l.id] || S.hechas[l.id]).length, pc = x => x / L.length * 100 + '%';
+      return `<div><span>${NIV[n]}</span><span>${a} de ${L.length} abiertas, ${h} superada${h === 1 ? '' : 's'}</span><i><u style="width:${pc(a)}"></u><b style="width:${pc(h)}"></b></i></div>`;
+    }).join('') + '<p><i class="ce"></i>Lección abierta <i class="am"></i>Reto superado</p>'; mapa();
   };
   const alRobot = b => $('.p.aqui')?.scrollIntoView({ block: 'center', behavior: b }); $('#ver').onclick = () => alRobot('smooth');
   const roM = new ResizeObserver(() => { if (vista === 'inicio') mapa(); }); roM.observe($('#v-inicio'));
